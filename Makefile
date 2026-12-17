@@ -29,7 +29,7 @@ run: build/frotamax
 test: build/testes
 	./build/testes
 
-# Testes com detecção de acesso inválido à memória e de comportamento indefinido
+# Binário separado: os sanitizadores deixariam o benchmark mais lento
 sanitize: | build
 	$(CC) $(AVISOS) $(SANITIZADORES) $(CPPFLAGS) tests/testes.c $(MODULOS) -o build/testes_san
 	./build/testes_san

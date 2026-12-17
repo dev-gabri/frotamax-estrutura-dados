@@ -8,10 +8,10 @@
 
 size_t busca_sequencial(const Veiculo *v, size_t n, const char *placa, Metricas *m);
 
-/* Pré-condição: v ordenado por placa. */
+/* Exige v ordenado por placa. */
 size_t busca_binaria(const Veiculo *v, size_t n, const char *placa, Metricas *m);
 
-/* Pré-condição: v ordenado por km. Primeira posição com km >= minimo (n se não houver). */
+/* Exige v ordenado por km. Devolve a primeira posição com km >= minimo, ou n. */
 size_t primeiro_com_km(const Veiculo *v, size_t n, int minimo, Metricas *m);
 
 #endif

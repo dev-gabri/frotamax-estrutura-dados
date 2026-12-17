@@ -1,4 +1,5 @@
-/* Mede tempo, comparações e movimentos. Saída em CSV; cada tempo é a mediana. */
+/* Escreve em CSV os tempos e as contagens citados no relatório. Ordenações e buscas usam
+ * a mediana das repetições; a construção da ABB é medida uma vez. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -9,7 +10,7 @@
 #include "ordenacao.h"
 
 #define REPETICOES 7
-#define REPETICOES_RAPIDAS 101  /* buscas O(log n): cada lote dura só ~0,1 ms */
+#define REPETICOES_RAPIDAS 101  /* binária e ABB: um lote dura cerca de 0,1 ms */
 #define CONSULTAS 1000
 
 static double agora_ns(void) {
@@ -37,7 +38,7 @@ static void *alocar(size_t bytes) {
     return p;
 }
 
-/* Gerador próprio (xorshift64), para ter a mesma sequência em qualquer sistema. */
+/* xorshift64: a sequência de rand() muda de uma biblioteca C para outra. */
 static unsigned long long semente = 2026;
 static size_t sorteio(size_t n) {
     semente ^= semente << 13;
@@ -46,7 +47,7 @@ static size_t sorteio(size_t n) {
     return (size_t)(semente % n);
 }
 
-/* Converte i em placa ABC1D23 preservando a ordem: i < j implica placa(i) < placa(j). */
+/* Escreve i em base mista (letras e dígitos); a ordem das placas segue a de i. */
 static void gerar_placa(size_t i, char *p) {
     static const int base[7] = {26, 26, 26, 10, 26, 10, 10};
     p[7] = '\0';
@@ -60,7 +61,7 @@ static Veiculo *gerar_ordenado(size_t n) {
     Veiculo *v = alocar(n * sizeof *v);
     memset(v, 0, n * sizeof *v);
     for (size_t i = 0; i < n; i++) {
-        gerar_placa(2 * i, v[i].placa);  /* índices ímpares ficam para buscas sem sucesso */
+        gerar_placa(2 * i, v[i].placa);  /* as ímpares servem às buscas sem sucesso */
         v[i].km = (int)i;
     }
     return v;
@@ -111,7 +112,7 @@ static void ordenacao(void) {
                 }
             }
             if (c == 2) embaralhar(v, n);
-            /* quadrático: acima de 50 mil só o caso já ordenado é viável */
+            /* com 500 mil registros aleatórios, o InsertionSort levaria minutos por execução */
             if (n <= 50000 || c == 0) medir_ordenacao("InsertionSort", cenario, v, n);
             medir_ordenacao("MergeSort", cenario, v, n);
             medir_ordenacao("QuickSort", cenario, v, n);
@@ -120,7 +121,7 @@ static void ordenacao(void) {
     }
 }
 
-static volatile size_t encontrados;  /* impede o compilador de descartar as buscas */
+static volatile size_t encontrados;  /* sem este uso, o otimizador poderia eliminar as buscas */
 
 static void medir_busca(const char *alg, const char *cenario, const Veiculo *v, const Abb *a,
                         size_t n, char (*chaves)[TAM_PLACA]) {
@@ -140,7 +141,6 @@ static void medir_busca(const char *alg, const char *cenario, const Veiculo *v, 
         encontrados = achou;
         if (achou != (cenario[0] == 'p' ? CONSULTAS : 0)) exit(EXIT_FAILURE);
     }
-    /* tempo e comparações por consulta */
     printf("busca,%s,%s,%zu,%.6f,%.1f,0\n", alg, cenario, n,
            mediana(t, (size_t)repeticoes) / 1e6 / CONSULTAS, (double)m.comparacoes / CONSULTAS);
     fflush(stdout);
@@ -176,7 +176,7 @@ static void busca(void) {
     free(chaves);
 }
 
-/* Pior caso da ABB: inserção em ordem crescente. */
+/* Constrói a árvore com as mesmas placas em ordem crescente e embaralhadas. */
 static void abb_degenerada(void) {
     static const size_t tam[] = {1000, 5000, 10000, 20000};
     for (size_t k = 0; k < sizeof tam / sizeof *tam; k++) {
@@ -200,7 +200,7 @@ static void abb_degenerada(void) {
 }
 
 int main(void) {
-    /* extra = movimentos (ordenação) ou altura em níveis (ABB) */
+    /* extra: movimentos na ordenação, altura na ABB e 0 na busca */
     puts("grupo,algoritmo,cenario,n,ms,comparacoes,extra");
     ordenacao();
     busca();

@@ -11,7 +11,7 @@ bool lista_adicionar(Lista *l, const Veiculo *v) {
     if (l->tamanho == l->capacidade) {
         size_t nova = l->capacidade ? l->capacidade * 2 : 16;
         Veiculo *p = realloc(l->itens, nova * sizeof *p);
-        if (!p) return false;  /* o vetor antigo continua válido */
+        if (!p) return false;  /* realloc que falha preserva o bloco original */
         l->itens = p;
         l->capacidade = nova;
     }

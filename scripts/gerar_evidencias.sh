@@ -1,12 +1,11 @@
 #!/bin/bash
-# Compila, testa, executa os roteiros e mede o desempenho.
-# Grava as saídas reais em evidence/. Uso: ./scripts/gerar_evidencias.sh
+# Recompila o projeto e sobrescreve evidence/saidas e evidence/desempenho.
 set -euo pipefail
 export LC_ALL=en_US.UTF-8
 cd "$(dirname "$0")/.."
 mkdir -p evidence/saidas evidence/desempenho
 
-# Executa um comando e grava o comando e a saída, como no terminal.
+# gravar <arquivo> <comando>: salva a linha de comando seguida do que ela imprimiu.
 gravar() {
     local arquivo=$1 comando=$2
     { echo "\$ $comando"; bash -c "$comando" 2>&1; } > "evidence/saidas/$arquivo"

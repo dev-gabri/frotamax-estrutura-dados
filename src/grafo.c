@@ -34,7 +34,7 @@ int grafo_indice(const Grafo *g, const char *nome) {
 static bool existe(const Grafo *g, int v) { return v >= 0 && v < g->total; }
 
 bool grafo_ligar(Grafo *g, int a, int b, int km) {
-    /* Dijkstra exige pesos não negativos; distância de estrada é sempre positiva */
+    /* peso negativo invalidaria o Dijkstra; zero indicaria erro no CSV */
     if (!existe(g, a) || !existe(g, b) || a == b || km <= 0) return false;
     Aresta *ida = malloc(sizeof *ida), *volta = malloc(sizeof *volta);
     if (!ida || !volta) {
@@ -81,14 +81,14 @@ bool grafo_dijkstra(const Grafo *g, int origem, int *dist, int *anterior) {
     dist[origem] = 0;
 
     for (;;) {
-        int u = -1;  /* vértice aberto com a menor distância conhecida */
+        int u = -1;  /* aberto com a menor distância até agora */
         for (int i = 0; i < g->total; i++)
             if (!fechado[i] && dist[i] != INT_MAX && (u < 0 || dist[i] < dist[u])) u = i;
         if (u < 0) break;
         fechado[u] = true;
 
         for (const Aresta *a = g->vertices[u].vizinhos; a; a = a->prox) {
-            if (a->km < dist[a->destino] - dist[u]) {  /* relaxamento, sem estourar int */
+            if (a->km < dist[a->destino] - dist[u]) {  /* subtrai porque dist pode ser INT_MAX */
                 dist[a->destino] = dist[u] + a->km;
                 anterior[a->destino] = u;
             }

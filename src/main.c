@@ -7,15 +7,13 @@
 #include "frota.h"
 #include "ordenacao.h"
 
-/* ---------- entrada e saída ---------- */
-
-/* Lê uma linha sem o '\n'. Se a entrada vier de arquivo, repete o texto lido na tela,
- * para que a saída gravada fique igual à de uma sessão digitada. */
+/* Lê uma linha e retira o fim de linha. Quando a entrada é um roteiro redirecionado,
+ * ecoa o que leu, porque o terminal não mostra esse texto. */
 static bool ler(const char *rotulo, char *s, int tam) {
     printf("%s", rotulo);
     fflush(stdout);
     if (!fgets(s, tam, stdin)) return false;
-    if (!strchr(s, '\n')) {  /* descarta o excesso da linha */
+    if (!strchr(s, '\n')) {  /* o resto da linha iria para a próxima leitura */
         int c;
         while ((c = getchar()) != '\n' && c != EOF) {}
     }
@@ -44,7 +42,7 @@ static bool ler_unidade(const Frota *f, const char *rotulo, int *u) {
     return *u >= 0;
 }
 
-/* Lê em um espaço maior que a placa, para recusar textos longos em vez de cortá-los. */
+/* O buffer tem folga: em 8 bytes, ABC1D234 seria cortada e aceita como ABC1D23. */
 static bool ler_placa(char placa[TAM_PLACA]) {
     char s[32];
     if (!ler("Placa: ", s, sizeof s)) return false;
@@ -70,7 +68,7 @@ static bool ler_categoria(char categoria[TAM_CATEGORIA]) {
     return false;
 }
 
-/* Alinha considerando UTF-8: o printf conta bytes, não caracteres. */
+/* O %-*s do printf mede bytes, e nomes acentuados sairiam desalinhados em UTF-8. */
 static void coluna(const char *s, int largura) {
     int n = 0;
     for (const char *p = s; *p; p++) n += ((unsigned char)*p & 0xC0) != 0x80;
@@ -100,8 +98,6 @@ static void mostrar_varios(const Frota *f, const Veiculo *v, size_t n, size_t li
     puts("* km que faltam para a próxima revisão (negativo = vencida)");
 }
 
-/* ---------- opções do menu ---------- */
-
 static void listar(const Frota *f) {
     Lista l;
     lista_iniciar(&l);
@@ -110,7 +106,7 @@ static void listar(const Frota *f) {
     lista_liberar(&l);
 }
 
-/* Procura a mesma placa pelos três métodos e mostra o custo de cada um. */
+/* Repete a consulta na ABB, na lista e na busca binária para comparar as contagens. */
 static void buscar(const Frota *f) {
     char placa[TAM_PLACA];
     Lista l;
@@ -201,7 +197,7 @@ static void acima_de_km(const Frota *f) {
     lista_liberar(&l);
 }
 
-/* O anterior[] vai do destino para a origem; a recursão inverte a impressão. */
+/* anterior[] leva do destino à origem; imprimir na volta da recursão inverte a rota. */
 static void caminho(const Grafo *g, const int *anterior, int v) {
     if (anterior[v] >= 0) {
         caminho(g, anterior, anterior[v]);

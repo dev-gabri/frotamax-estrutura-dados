@@ -3,7 +3,7 @@
 
 #include "veiculo.h"
 
-/* Vetor dinâmico: dobra a capacidade quando enche (inserção O(1) amortizada). */
+/* Vetor que dobra de capacidade ao encher; adicionar custa O(1) amortizado. */
 typedef struct {
     Veiculo *itens;
     size_t tamanho;

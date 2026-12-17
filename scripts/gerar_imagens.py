@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Gera as figuras do relatório a partir dos arquivos de evidence/ e dados/.
+"""Desenha as figuras do relatório em evidence/imagens.
 
-As imagens de terminal são o texto das saídas gravadas, desenhado em imagem:
-nenhum resultado é digitado aqui. Requer matplotlib e pillow.
-Uso: python3 scripts/gerar_imagens.py
+As figuras de terminal reproduzem os arquivos de evidence/saidas e não são capturas
+de tela. Rode antes scripts/gerar_evidencias.sh. Requer matplotlib e pillow.
 """
 import csv
 import math
@@ -41,8 +40,6 @@ def salvar(fig, nome):
     print("evidence/imagens/" + nome)
 
 
-# ---------- saídas de terminal ----------
-
 def fonte(tam):
     for caminho in ("/System/Library/Fonts/Menlo.ttc",
                     "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"):
@@ -52,7 +49,7 @@ def fonte(tam):
 
 
 def terminal(arquivo, nome, trechos=None, colunas=98):
-    """Desenha as linhas do arquivo; trechos = [(inicial, final)] com base 1."""
+    """trechos: pares (primeira, última) linha, a partir de 1; None usa o arquivo inteiro."""
     todas = (SAIDAS / arquivo).read_text(encoding="utf-8").rstrip("\n").split("\n")
     linhas = []
     for k, (a, b) in enumerate(trechos or [(1, len(todas))]):
@@ -81,8 +78,6 @@ def terminal(arquivo, nome, trechos=None, colunas=98):
     img.save(DESTINO / nome, optimize=True)
     print("evidence/imagens/" + nome)
 
-
-# ---------- gráficos ----------
 
 def ler_resultados():
     with open(RAIZ / "evidence/desempenho/resultados.csv", encoding="utf-8") as f:
@@ -179,8 +174,6 @@ def grafico_altura(dados):
     salvar(fig, "grafico_altura_abb.png")
 
 
-# ---------- diagramas ----------
-
 def caixa(ax, x, y, w, h, titulo, sub="", cor="#eaf2fd"):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.08", fc=cor, ec=CINZA, lw=1))
     ax.text(x + w / 2, y + h / 2 + (0.14 if sub else 0), titulo, ha="center", va="center", fontsize=9.5,
@@ -222,7 +215,7 @@ def inserir(raiz, chave):
 
 
 def remover(raiz, chave):
-    """Mesmo método de src/abb.c: com dois filhos, sobe o sucessor."""
+    """Segue src/abb.c, para o diagrama mostrar a árvore que o programa produz."""
     if raiz is None:
         return None
     if chave != raiz[0]:

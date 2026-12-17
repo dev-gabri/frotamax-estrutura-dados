@@ -18,21 +18,21 @@ typedef struct {
     Aresta *vizinhos;
 } Vertice;
 
-/* Grafo não direcionado e ponderado, em listas de adjacência. */
+/* Não direcionado: cada ligação gera uma Aresta na lista de cada ponta. */
 typedef struct {
     Vertice *vertices;
     int total, capacidade;
 } Grafo;
 
 void grafo_iniciar(Grafo *g);
-int grafo_vertice(Grafo *g, const char *nome);  /* índice do novo vértice ou -1 */
+int grafo_vertice(Grafo *g, const char *nome);  /* -1 se o nome já existir ou faltar memória */
 int grafo_indice(const Grafo *g, const char *nome);
 bool grafo_ligar(Grafo *g, int a, int b, int km);
 
-/* Busca em largura: menor número de trechos até cada vértice. */
+/* Preenche trechos[] com o menor número de arestas desde a origem. */
 bool grafo_largura(const Grafo *g, int origem, int *trechos);
 
-/* Dijkstra: menor distância em km; anterior[] permite refazer o caminho. */
+/* Preenche dist[] em km; anterior[v] é o vértice antes de v na rota ou -1. */
 bool grafo_dijkstra(const Grafo *g, int origem, int *dist, int *anterior);
 void grafo_liberar(Grafo *g);
 

@@ -1,10 +1,10 @@
 #ifndef METRICAS_H
 #define METRICAS_H
 
-/* Contadores usados para confrontar a análise teórica com a execução. */
+/* Acumula a cada chamada; quem chama zera antes de medir. */
 typedef struct {
-    unsigned long long comparacoes;  /* comparações entre chaves */
-    unsigned long long movimentos;   /* cópias de um registro Veiculo */
+    unsigned long long comparacoes;
+    unsigned long long movimentos;   /* uma troca conta 3 cópias de Veiculo */
 } Metricas;
 
 #endif

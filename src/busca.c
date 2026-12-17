@@ -11,9 +11,9 @@ size_t busca_sequencial(const Veiculo *v, size_t n, const char *placa, Metricas 
 }
 
 size_t busca_binaria(const Veiculo *v, size_t n, const char *placa, Metricas *m) {
-    size_t ini = 0, fim = n;  /* intervalo semiaberto [ini, fim) */
+    size_t ini = 0, fim = n;  /* procura em [ini, fim) */
     while (ini < fim) {
-        size_t meio = ini + (fim - ini) / 2;  /* evita estouro de ini + fim */
+        size_t meio = ini + (fim - ini) / 2;  /* ini + fim poderia estourar */
         m->comparacoes++;
         int c = strcmp(placa, v[meio].placa);
         if (c == 0) return meio;

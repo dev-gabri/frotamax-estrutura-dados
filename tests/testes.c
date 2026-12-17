@@ -1,4 +1,5 @@
-/* Testes automatizados, sem biblioteca externa. Retorna 1 se algo falhar. */
+/* Deve ser executado na raiz do projeto, porque lê os CSV de dados/. Sai com 1 se
+ * alguma verificação falhar. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -25,8 +26,6 @@ static Veiculo novo(int chave, int km) {
 
 static int qsort_km(const void *a, const void *b) { return comparar_km(a, b); }
 
-/* ---------- ordenação ---------- */
-
 enum { INSERTION, MERGE, QUICK };
 
 static bool ordenar(int a, Veiculo *v, size_t n) {
@@ -37,7 +36,8 @@ static bool ordenar(int a, Veiculo *v, size_t n) {
     return true;
 }
 
-/* Confere as chaves com o qsort da biblioteca e se nenhum registro sumiu ou se repetiu. */
+/* Compara com qsort e usa o campo unidade como etiqueta, para acusar registro perdido
+ * ou duplicado mesmo quando as chaves estão certas. */
 static bool confere(int a, const Veiculo *entrada, size_t n) {
     Veiculo *x = malloc((n + 1) * sizeof *x), *y = malloc((n + 1) * sizeof *y);
     bool *visto = calloc(n + 1, sizeof *visto);
@@ -105,14 +105,12 @@ static void testar_ordenacao(void) {
     }
 }
 
-/* ---------- busca ---------- */
-
 static void testar_busca(void) {
     static Veiculo v[300];
     Metricas m = {0};
     bool seq = true, bin = true, aus = true, km = true;
     puts("Busca");
-    for (int i = 0; i < 300; i++) v[i] = novo(2 * i, 10 * i);  /* só chaves pares */
+    for (int i = 0; i < 300; i++) v[i] = novo(2 * i, 10 * i);  /* as chaves ímpares ficam ausentes */
     for (size_t i = 0; i < 300; i++) {
         seq = seq && busca_sequencial(v, 300, v[i].placa, &m) == i;
         bin = bin && busca_binaria(v, 300, v[i].placa, &m) == i;
@@ -136,8 +134,6 @@ static void testar_busca(void) {
     busca_binaria(v, 300, "ZZZ9Z99", &m);
     verificar(m.comparacoes <= 9, "binária em 300 itens usa no máximo 9 comparações");
 }
-
-/* ---------- ABB ---------- */
 
 static bool no_valido(const No *n, const char *min, const char *max) {
     return !n || ((!min || strcmp(n->veiculo.placa, min) > 0) &&
@@ -185,7 +181,7 @@ static void testar_abb(void) {
     }
     verificar(a.tamanho == 0, "remoções sucessivas da raiz esvaziam a árvore");
 
-    /* 20 mil operações sorteadas, comparadas com um vetor de presença */
+    /* presente[c] diz se a chave c deveria estar na árvore */
     static bool presente[1000];
     bool ok = true;
     size_t n = 0;
@@ -223,8 +219,6 @@ static void testar_abb(void) {
     abb_liberar(&a);
 }
 
-/* ---------- grafo ---------- */
-
 static void testar_grafo(void) {
     Grafo g;
     int dist[8], ant[8], trechos[8];
@@ -246,7 +240,7 @@ static void testar_grafo(void) {
               "laço, peso negativo, índice inexistente e nome repetido são recusados");
     grafo_liberar(&g);
 
-    /* grafos sorteados conferidos com Floyd-Warshall */
+    /* d[][] recebe as distâncias por Floyd-Warshall, que não usa o código testado */
     bool ok = true;
     for (int r = 0; r < 200; r++) {
         int d[8][8];
@@ -275,8 +269,6 @@ static void testar_grafo(void) {
     verificar(ok, "200 grafos aleatórios iguais ao Floyd-Warshall");
 }
 
-/* ---------- aplicação ---------- */
-
 static void testar_frota(void) {
     Frota f;
     Candidato c;
@@ -286,7 +278,8 @@ static void testar_frota(void) {
                   frota_carregar_veiculos(&f, "dados/veiculos.csv") == 40,
               "carga dos arquivos CSV: 40 veículos, 12 unidades, 16 ligações");
     int caldas = grafo_indice(&f.unidades, "Caldas Novas");
-    /* Em Caldas Novas há duas picapes: uma com revisão vencida e outra em uso */
+    /* as duas picapes de Caldas Novas não servem: FMX8B91 está com a revisão vencida e
+     * FMX8B92, em uso */
     verificar(frota_escolher(&f, caldas, "picape", &c) > 0 &&
                   strcmp(c.veiculo.placa, "FMX8G85") == 0 && c.distancia == 173,
               "escolha ignora revisão vencida e veículo em uso");

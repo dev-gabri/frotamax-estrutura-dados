@@ -1,14 +1,16 @@
-# Frota Max — Laboratório de Estrutura de Dados
+# Frota Max: laboratório de Estrutura de Dados
 
-Trabalho de complementação curricular de Estrutura de Dados (ADS — UniEVANGÉLICA).
-O programa, em C11 e sem bibliotecas externas, usa o domínio do Frota Max para resolver
-um problema de alocação: **qual veículo disponível, da categoria pedida e com a revisão
-em dia, está mais perto da unidade solicitante?**
+Trabalho de complementação curricular de Estrutura de Dados (ADS, UniEVANGÉLICA).
 
-O relatório final está em [`docs/relatorio-estrutura-de-dados.docx`](docs/relatorio-estrutura-de-dados.docx)
-(também em [PDF](docs/relatorio-estrutura-de-dados.pdf)).
+O programa recebe uma unidade e uma categoria de veículo e indica o veículo disponível
+mais próximo, desde que a revisão esteja em dia. Os veículos ficam em uma árvore binária
+de busca indexada pela placa, e as unidades, em um grafo percorrido com Dijkstra. O menu
+também ordena a frota por placa, quilometragem ou revisão com três algoritmos diferentes.
 
-## O que foi implementado
+Relatório técnico: [Word](docs/relatorio-estrutura-de-dados.docx) e
+[PDF](docs/relatorio-estrutura-de-dados.pdf).
+
+## Onde está cada parte
 
 | Etapa do enunciado | Onde está |
 | --- | --- |
@@ -23,28 +25,29 @@ O relatório final está em [`docs/relatorio-estrutura-de-dados.docx`](docs/rela
 
 ```text
 include/, src/       módulos em C e menu (main.c)
-tests/testes.c       41 verificações automatizadas
-tests/roteiros/      entradas usadas nas demonstrações do menu
-benchmark/           medição de tempo, comparações e movimentos
-dados/               veículos e rotas fictícios, em CSV
-scripts/             geração das evidências e das figuras
-evidence/            saídas reais, resultados do benchmark e imagens
-docs/                relatório técnico
+tests/testes.c       41 verificações
+tests/roteiros/      entradas que reproduzem as telas do relatório
+benchmark/           tempo, comparações e movimentos
+dados/               veículos e rotas em CSV
+scripts/             execução das demonstrações e desenho das figuras
+evidence/            saídas do programa, medições e imagens
+docs/                relatório
 ```
 
 ## Como executar
 
-Pré-requisitos: compilador C (clang ou gcc) e `make`, em macOS ou Linux.
+Requer `make` e um compilador com suporte a C11. Foi desenvolvido e testado em macOS com
+Apple clang 21.
 
 ```bash
-make            # compila tudo com avisos tratados como erro
-make run        # abre o menu
-make test       # testes
-make sanitize   # testes com AddressSanitizer e UndefinedBehaviorSanitizer
-make bench      # benchmark em CSV (cerca de 1 minuto)
+make            # programa, testes e benchmark
+make run        # menu
+make test       # 41 verificações
+make sanitize   # as mesmas verificações com ASan e UBSan
+make bench      # medições em CSV, cerca de 1 minuto
 ```
 
-Para refazer as evidências e as figuras (as figuras exigem Python 3):
+Os comandos abaixo substituem o conteúdo de `evidence/`:
 
 ```bash
 ./scripts/gerar_evidencias.sh
@@ -52,9 +55,10 @@ pip install matplotlib pillow
 python3 scripts/gerar_imagens.py
 ```
 
-## Resultados (17/12/2026, MacBook Air M4)
+## Medições
 
-Mediana de 7 execuções, em ms, com registros em ordem aleatória:
+MacBook Air M4, 17/12/2026. Ordenação de registros em ordem aleatória, mediana de
+7 execuções, em ms:
 
 | Registros | InsertionSort | MergeSort | QuickSort |
 | ---: | ---: | ---: | ---: |
@@ -63,8 +67,8 @@ Mediana de 7 execuções, em ms, com registros em ordem aleatória:
 | 50.000 | 1.702,62 | 8,09 | 7,76 |
 | 500.000 | — | 96,66 | 93,20 |
 
-Tempo por consulta, em µs, para placas existentes (lotes de 1.000 consultas; mediana de
-7 lotes na busca sequencial e de 101 nas demais):
+Busca de placas existentes, em µs por consulta. Cada lote tem 1.000 consultas, e o valor é
+a mediana de 7 lotes na busca sequencial e de 101 na binária e na ABB:
 
 | Registros | Sequencial | Binária | ABB |
 | ---: | ---: | ---: | ---: |
@@ -73,14 +77,14 @@ Tempo por consulta, em µs, para placas existentes (lotes de 1.000 consultas; me
 | 100.000 | 101,05 | 0,15 | 0,24 |
 | 1.000.000 | 1.032,64 | 0,21 | 0,33 |
 
-As medições completas, com os casos ordenado e inverso e as contagens de comparações,
-estão em [`evidence/desempenho/resultados.csv`](evidence/desempenho/resultados.csv).
+O arquivo [`resultados.csv`](evidence/desempenho/resultados.csv) inclui os vetores já
+ordenados e invertidos, as buscas sem sucesso e as contagens de comparações.
 
-## Limites
+## Limitações
 
-- A ABB não é balanceada: com placas inseridas em ordem crescente, ela vira uma lista
-  (altura igual a n). O benchmark mede esse caso.
-- Cadastros, remoções e reservas valem só durante a execução; o programa não grava os CSV.
-- Veículos e placas são fictícios e as distâncias são aproximadas, apenas para o exercício.
+- A ABB não é balanceada. Se as placas entram em ordem crescente, a altura chega a *n*;
+  o benchmark mede esse caso.
+- O que muda pelo menu se perde ao sair: o programa não grava os CSV.
+- Veículos e placas são fictícios, e as distâncias entre as cidades são aproximadas.
 
-Gabriel Pedro Neto França — ADS, UniEVANGÉLICA, 2026/2.
+Gabriel Pedro Neto França, ADS, UniEVANGÉLICA, 2026/2.

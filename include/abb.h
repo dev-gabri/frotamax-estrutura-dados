@@ -9,7 +9,7 @@ typedef struct No {
     struct No *esq, *dir;
 } No;
 
-/* Árvore binária de busca ordenada pela placa, sem balanceamento. */
+/* Ordenada pela placa e sem balanceamento: a altura depende da ordem de inserção. */
 typedef struct {
     No *raiz;
     size_t tamanho;
@@ -21,9 +21,9 @@ void abb_iniciar(Abb *a);
 AbbResultado abb_inserir(Abb *a, const Veiculo *v, Metricas *m);
 Veiculo *abb_buscar(const Abb *a, const char *placa, Metricas *m);
 bool abb_remover(Abb *a, const char *placa, Metricas *m);
-size_t abb_altura(const Abb *a);  /* em níveis; árvore vazia = 0 */
+size_t abb_altura(const Abb *a);  /* 0 se vazia, 1 se só houver a raiz */
 
-/* Percurso em ordem: acrescenta à lista os veículos em ordem crescente de placa. */
+/* Copia os veículos para o fim da lista, em ordem crescente de placa. */
 bool abb_em_ordem(const Abb *a, Lista *saida);
 void abb_liberar(Abb *a);
 

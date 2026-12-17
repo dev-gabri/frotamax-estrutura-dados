@@ -7,8 +7,6 @@ static int comparar(const Veiculo *a, const Veiculo *b, Comparador cmp, Metricas
     return cmp(a, b);
 }
 
-/* ---------- InsertionSort ---------- */
-
 void insertion_sort(Veiculo *v, size_t n, Comparador cmp, Metricas *m) {
     for (size_t i = 1; i < n; i++) {
         Veiculo atual = v[i];
@@ -19,18 +17,16 @@ void insertion_sort(Veiculo *v, size_t n, Comparador cmp, Metricas *m) {
             j--;
         }
         v[j] = atual;
-        m->movimentos += 2;  /* retirada e devolução do elemento atual */
+        m->movimentos += 2;  /* ida para atual e volta para v[j] */
     }
 }
 
-/* ---------- MergeSort ---------- */
-
-/* Intercala v[ini..meio) e v[meio..fim), já ordenados. */
+/* Junta as metades ordenadas [ini, meio) e [meio, fim) em aux e copia de volta. */
 static void intercalar(Veiculo *v, Veiculo *aux, size_t ini, size_t meio, size_t fim,
                        Comparador cmp, Metricas *m) {
     size_t i = ini, j = meio, k = ini;
     while (i < meio && j < fim) {
-        /* "<=" mantém a ordem original dos empates: o algoritmo é estável */
+        /* no empate sai o da esquerda; com "<" a ordenação deixaria de ser estável */
         if (comparar(&v[i], &v[j], cmp, m) <= 0) aux[k++] = v[i++];
         else aux[k++] = v[j++];
     }
@@ -58,8 +54,6 @@ bool merge_sort(Veiculo *v, size_t n, Comparador cmp, Metricas *m) {
     return true;
 }
 
-/* ---------- QuickSort ---------- */
-
 static void trocar(Veiculo *a, Veiculo *b, Metricas *m) {
     Veiculo t = *a;
     *a = *b;
@@ -67,7 +61,8 @@ static void trocar(Veiculo *a, Veiculo *b, Metricas *m) {
     m->movimentos += 3;
 }
 
-/* Ordena início, meio e fim entre si e devolve uma cópia da mediana (pivô). */
+/* Deixa v[ini] <= v[meio] <= v[fim], o que impede i e j de saírem do intervalo em
+ * particionar, e devolve uma cópia de v[meio]. */
 static Veiculo mediana_de_tres(Veiculo *v, size_t ini, size_t fim, Comparador cmp, Metricas *m) {
     size_t meio = ini + (fim - ini) / 2;
     if (comparar(&v[meio], &v[ini], cmp, m) < 0) trocar(&v[meio], &v[ini], m);
@@ -77,7 +72,7 @@ static Veiculo mediana_de_tres(Veiculo *v, size_t ini, size_t fim, Comparador cm
     return v[meio];
 }
 
-/* Partição de Hoare: ao final, v[ini..j] <= pivô <= v[j+1..fim]. */
+/* Partição de Hoare. Devolve j < fim, com v[ini..j] <= pivô <= v[j+1..fim]. */
 static size_t particionar(Veiculo *v, size_t ini, size_t fim, Comparador cmp, Metricas *m) {
     Veiculo pivo = mediana_de_tres(v, ini, fim, cmp, m);
     size_t i = ini, j = fim;
@@ -94,7 +89,7 @@ static size_t particionar(Veiculo *v, size_t ini, size_t fim, Comparador cmp, Me
 static void quick_rec(Veiculo *v, size_t ini, size_t fim, Comparador cmp, Metricas *m) {
     while (ini < fim) {
         size_t p = particionar(v, ini, fim, cmp, m);
-        /* recursão só na parte menor: a pilha fica em O(log n) */
+        /* a parte maior fica para o while, o que limita a pilha a O(log n) */
         if (p - ini < fim - (p + 1)) {
             quick_rec(v, ini, p, cmp, m);
             ini = p + 1;

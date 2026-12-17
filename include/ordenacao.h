@@ -6,7 +6,7 @@
 
 void insertion_sort(Veiculo *v, size_t n, Comparador cmp, Metricas *m);
 
-/* Único que pode falhar: precisa de um vetor auxiliar de n posições. */
+/* Aloca n registros auxiliares; devolve false, sem alterar v, se faltar memória. */
 bool merge_sort(Veiculo *v, size_t n, Comparador cmp, Metricas *m);
 
 void quick_sort(Veiculo *v, size_t n, Comparador cmp, Metricas *m);

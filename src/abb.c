@@ -8,8 +8,8 @@ void abb_iniciar(Abb *a) {
     a->tamanho = 0;
 }
 
-/* Devolve o endereço do ponteiro que aponta (ou apontaria) para a placa.
- * Com ele, inserir e remover não precisam tratar a raiz como caso especial. */
+/* Devolve o endereço do ponteiro (raiz, esq ou dir) que leva à placa, ou do ponteiro
+ * nulo onde ela entraria. Alterar *p basta para ligar ou desligar o nó, até na raiz. */
 static No **localizar(No **p, const char *placa, Metricas *m) {
     while (*p) {
         m->comparacoes++;
@@ -44,14 +44,14 @@ bool abb_remover(Abb *a, const char *placa, Metricas *m) {
     if (!alvo) return false;
 
     if (alvo->esq && alvo->dir) {
-        /* dois filhos: copia o sucessor (menor da subárvore direita) e remove o nó dele */
+        /* recebe os dados do sucessor; o nó a liberar passa a ser o do sucessor */
         No **s = &alvo->dir;
         while ((*s)->esq) s = &(*s)->esq;
         alvo->veiculo = (*s)->veiculo;
         p = s;
         alvo = *s;
     }
-    /* aqui o nó tem no máximo um filho, que sobe para o lugar dele */
+    /* alvo tem no máximo um filho: o sucessor nunca tem filho esquerdo */
     *p = alvo->esq ? alvo->esq : alvo->dir;
     free(alvo);
     a->tamanho--;
