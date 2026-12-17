@@ -1,0 +1,34 @@
+$ ./build/frotamax < tests/roteiros/07_atender.txt
+40 veículos, 12 unidades e 16 ligações carregados.
+
+=== FROTA MAX - ESTRUTURA DE DADOS ===
+ 1 Listar por placa          6 Veículos acima de um km
+ 2 Buscar placa              7 Unidades e ligações
+ 3 Cadastrar veículo         8 Rota entre unidades
+ 4 Remover veículo           9 Atender solicitação
+ 5 Relatório ordenado        0 Sair
+
+Opção: 9
+Unidade solicitante: Caldas Novas
+Categoria (leve, picape, van, caminhao): picape
+4 candidato(s). Escolhido:
+PLACA    MODELO           CATEGORIA  UNIDADE                     KM REVISÃO*  SITUAÇÃO
+FMX8G85  Picape leve      picape     Goiânia                 142725    7275  disponível
+* km que faltam para a próxima revisão (negativo = vencida)
+Rota: Goiânia -> Aparecida de Goiânia -> Caldas Novas
+Distância (Dijkstra): 173 km | Menor número de trechos (largura): 2
+Veículo FMX8G85 marcado como em uso.
+
+Opção: 9
+Unidade solicitante: Caldas Novas
+Categoria (leve, picape, van, caminhao): picape
+3 candidato(s). Escolhido:
+PLACA    MODELO           CATEGORIA  UNIDADE                     KM REVISÃO*  SITUAÇÃO
+FMX7F26  Picape 4x4       picape     Luziânia                104986    5014  disponível
+* km que faltam para a próxima revisão (negativo = vencida)
+Rota: Luziânia -> Caldas Novas
+Distância (Dijkstra): 240 km | Menor número de trechos (largura): 1
+Veículo FMX7F26 marcado como em uso.
+
+Opção: 0
+Memória liberada. Até logo.

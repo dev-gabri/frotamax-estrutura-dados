@@ -1,0 +1,50 @@
+$ ./build/frotamax < tests/roteiros/03_cadastrar_remover.txt
+40 veículos, 12 unidades e 16 ligações carregados.
+
+=== FROTA MAX - ESTRUTURA DE DADOS ===
+ 1 Listar por placa          6 Veículos acima de um km
+ 2 Buscar placa              7 Unidades e ligações
+ 3 Cadastrar veículo         8 Rota entre unidades
+ 4 Remover veículo           9 Atender solicitação
+ 5 Relatório ordenado        0 Sair
+
+Opção: 3
+Placa: FMX5C10
+Modelo: Sedan 1.6
+Categoria (leve, picape, van, caminhao): leve
+Unidade: Anápolis
+Km atual: 12500
+Km da próxima revisão: 20000
+Veículo inserido na ABB após 7 comparações.
+
+Opção: 2
+Placa: FMX5C10
+PLACA    MODELO           CATEGORIA  UNIDADE                     KM REVISÃO*  SITUAÇÃO
+FMX5C10  Sedan 1.6        leve       Anápolis                 12500    7500  disponível
+* km que faltam para a próxima revisão (negativo = vencida)
+Comparações: sequencial 14 | binária 4 | ABB 8
+
+Opção: 3
+Placa: FMX5C10
+Modelo: Sedan 1.6
+Categoria (leve, picape, van, caminhao): leve
+Unidade: Anápolis
+Km atual: 1
+Km da próxima revisão: 2
+Já existe um veículo com essa placa.
+
+Opção: 4
+Placa: FMX5C10
+Veículo removido. A ABB ficou com 40 nós.
+
+Opção: 2
+Placa: FMX5C10
+Veículo não encontrado.
+Comparações: sequencial 40 | binária 5 | ABB 7
+
+Opção: 4
+Placa: FMX9I63
+Veículo em uso não pode ser removido.
+
+Opção: 0
+Memória liberada. Até logo.

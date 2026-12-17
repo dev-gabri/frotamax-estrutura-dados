@@ -1,0 +1,5 @@
+$ leaks --atExit -- ./build/testes | grep -E 'nodes malloced|leaks for'
+Process 90494 is not debuggable. Due to security restrictions, leaks can only show or save contents of readonly memory of restricted processes.
+
+Process 90494: 187 nodes malloced for 31 KB
+Process 90494: 0 leaks for 0 total leaked bytes.

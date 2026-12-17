@@ -1,0 +1,38 @@
+$ ./build/frotamax < tests/roteiros/06_grafo.txt
+40 veículos, 12 unidades e 16 ligações carregados.
+
+=== FROTA MAX - ESTRUTURA DE DADOS ===
+ 1 Listar por placa          6 Veículos acima de um km
+ 2 Buscar placa              7 Unidades e ligações
+ 3 Cadastrar veículo         8 Rota entre unidades
+ 4 Remover veículo           9 Atender solicitação
+ 5 Relatório ordenado        0 Sair
+
+Opção: 7
+Anápolis              -> Luziânia (140) -> Jaraguá (70) -> Brasília (155) -> Goiânia (55) 
+Goiânia               -> Rio Verde (230) -> Aparecida de Goiânia (18) -> Anápolis (55) 
+Brasília              -> Formosa (80) -> Luziânia (60) -> Anápolis (155) 
+Jaraguá               -> Uruaçu (180) -> Ceres (60) -> Anápolis (70) 
+Luziânia              -> Caldas Novas (240) -> Brasília (60) -> Anápolis (140) 
+Ceres                 -> Uruaçu (115) -> Jaraguá (60) 
+Uruaçu                -> Ceres (115) -> Jaraguá (180) 
+Aparecida de Goiânia  -> Caldas Novas (155) -> Itumbiara (190) -> Goiânia (18) 
+Rio Verde             -> Itumbiara (200) -> Goiânia (230) 
+Itumbiara             -> Caldas Novas (120) -> Rio Verde (200) -> Aparecida de Goiânia (190) 
+Caldas Novas          -> Luziânia (240) -> Itumbiara (120) -> Aparecida de Goiânia (155) 
+Formosa               -> Brasília (80) 
+
+Opção: 8
+Origem: Jaraguá
+Destino: Uruaçu
+Rota: Jaraguá -> Ceres -> Uruaçu
+Distância (Dijkstra): 175 km | Menor número de trechos (largura): 1
+
+Opção: 8
+Origem: Formosa
+Destino: Rio Verde
+Rota: Formosa -> Brasília -> Anápolis -> Goiânia -> Rio Verde
+Distância (Dijkstra): 520 km | Menor número de trechos (largura): 4
+
+Opção: 0
+Memória liberada. Até logo.

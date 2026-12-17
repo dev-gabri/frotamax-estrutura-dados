@@ -1,0 +1,66 @@
+$ ./build/frotamax < tests/roteiros/04_ordenar_km.txt
+40 veículos, 12 unidades e 16 ligações carregados.
+
+=== FROTA MAX - ESTRUTURA DE DADOS ===
+ 1 Listar por placa          6 Veículos acima de um km
+ 2 Buscar placa              7 Unidades e ligações
+ 3 Cadastrar veículo         8 Rota entre unidades
+ 4 Remover veículo           9 Atender solicitação
+ 5 Relatório ordenado        0 Sair
+
+Opção: 5
+Ordenar por (1 placa, 2 km, 3 revisão): 2
+Algoritmo (1 Insertion, 2 Merge, 3 Quick): 1
+PLACA    MODELO           CATEGORIA  UNIDADE                     KM REVISÃO*  SITUAÇÃO
+FMX7H65  Caminhao 3/4     caminhao   Luziânia                  9760    -537  em uso
+FMX1B36  Sedan 1.6        leve       Anápolis                 14858    5142  disponível
+FMX5B71  Hatch 1.0        leve       Itumbiara                16467    3533  disponível
+FMX6D37  Hatch 1.0        leve       Formosa                  18023     -73  disponível
+FMX9E03  Picape 4x4       picape     Formosa                  19483    -845  disponível
+FMX9H50  Van 15 lugares   van        Luziânia                 19754     246  disponível
+FMX1F64  Furgao           van        Anápolis                 21221    8779  disponível
+FMX8A73  Caminhao 3/4     caminhao   Brasília                 27789    2211  disponível
+FMX5F59  Sedan 1.6        leve       Luziânia                 30796    9204  em uso
+FMX6B51  Sedan 1.6        leve       Formosa                  31755    8245  disponível
+... e mais 30
+* km que faltam para a próxima revisão (negativo = vencida)
+Comparações: 377 | Movimentos: 417
+
+Opção: 5
+Ordenar por (1 placa, 2 km, 3 revisão): 2
+Algoritmo (1 Insertion, 2 Merge, 3 Quick): 2
+PLACA    MODELO           CATEGORIA  UNIDADE                     KM REVISÃO*  SITUAÇÃO
+FMX7H65  Caminhao 3/4     caminhao   Luziânia                  9760    -537  em uso
+FMX1B36  Sedan 1.6        leve       Anápolis                 14858    5142  disponível
+FMX5B71  Hatch 1.0        leve       Itumbiara                16467    3533  disponível
+FMX6D37  Hatch 1.0        leve       Formosa                  18023     -73  disponível
+FMX9E03  Picape 4x4       picape     Formosa                  19483    -845  disponível
+FMX9H50  Van 15 lugares   van        Luziânia                 19754     246  disponível
+FMX1F64  Furgao           van        Anápolis                 21221    8779  disponível
+FMX8A73  Caminhao 3/4     caminhao   Brasília                 27789    2211  disponível
+FMX5F59  Sedan 1.6        leve       Luziânia                 30796    9204  em uso
+FMX6B51  Sedan 1.6        leve       Formosa                  31755    8245  disponível
+... e mais 30
+* km que faltam para a próxima revisão (negativo = vencida)
+Comparações: 162 | Movimentos: 432
+
+Opção: 5
+Ordenar por (1 placa, 2 km, 3 revisão): 2
+Algoritmo (1 Insertion, 2 Merge, 3 Quick): 3
+PLACA    MODELO           CATEGORIA  UNIDADE                     KM REVISÃO*  SITUAÇÃO
+FMX7H65  Caminhao 3/4     caminhao   Luziânia                  9760    -537  em uso
+FMX1B36  Sedan 1.6        leve       Anápolis                 14858    5142  disponível
+FMX5B71  Hatch 1.0        leve       Itumbiara                16467    3533  disponível
+FMX6D37  Hatch 1.0        leve       Formosa                  18023     -73  disponível
+FMX9E03  Picape 4x4       picape     Formosa                  19483    -845  disponível
+FMX9H50  Van 15 lugares   van        Luziânia                 19754     246  disponível
+FMX1F64  Furgao           van        Anápolis                 21221    8779  disponível
+FMX8A73  Caminhao 3/4     caminhao   Brasília                 27789    2211  disponível
+FMX5F59  Sedan 1.6        leve       Luziânia                 30796    9204  em uso
+FMX6B51  Sedan 1.6        leve       Formosa                  31755    8245  disponível
+... e mais 30
+* km que faltam para a próxima revisão (negativo = vencida)
+Comparações: 385 | Movimentos: 222
+
+Opção: 0
+Memória liberada. Até logo.

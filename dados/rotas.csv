@@ -1,0 +1,17 @@
+# unidade_a;unidade_b;km  (distâncias aproximadas, apenas para o exercício)
+Anápolis;Goiânia;55
+Anápolis;Brasília;155
+Anápolis;Jaraguá;70
+Anápolis;Luziânia;140
+Jaraguá;Ceres;60
+Jaraguá;Uruaçu;180
+Ceres;Uruaçu;115
+Goiânia;Aparecida de Goiânia;18
+Goiânia;Rio Verde;230
+Aparecida de Goiânia;Itumbiara;190
+Aparecida de Goiânia;Caldas Novas;155
+Rio Verde;Itumbiara;200
+Itumbiara;Caldas Novas;120
+Brasília;Luziânia;60
+Brasília;Formosa;80
+Luziânia;Caldas Novas;240

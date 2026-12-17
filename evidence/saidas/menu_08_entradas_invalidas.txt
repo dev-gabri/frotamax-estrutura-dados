@@ -1,0 +1,41 @@
+$ ./build/frotamax < tests/roteiros/08_entradas_invalidas.txt
+40 veículos, 12 unidades e 16 ligações carregados.
+
+=== FROTA MAX - ESTRUTURA DE DADOS ===
+ 1 Listar por placa          6 Veículos acima de um km
+ 2 Buscar placa              7 Unidades e ligações
+ 3 Cadastrar veículo         8 Rota entre unidades
+ 4 Remover veículo           9 Atender solicitação
+ 5 Relatório ordenado        0 Sair
+
+Opção: 2
+Placa: ABC12345
+Placa inválida. Use ABC1234 ou ABC1D23.
+
+Opção: 3
+Placa: abc
+Placa inválida. Use ABC1234 ou ABC1D23.
+
+Opção: 5
+Ordenar por (1 placa, 2 km, 3 revisão): 9
+Algoritmo (1 Insertion, 2 Merge, 3 Quick): 1
+Opção inválida.
+
+Opção: 6
+Km mínimo: -10
+Número inválido.
+
+Opção: 8
+Origem: Goiás
+Unidade não encontrada.
+
+Opção: 9
+Unidade solicitante: Ceres
+Categoria (leve, picape, van, caminhao): barco
+Categoria inválida.
+
+Opção: 99
+Opção inválida.
+
+Opção: 0
+Memória liberada. Até logo.

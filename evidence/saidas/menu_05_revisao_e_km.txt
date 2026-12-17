@@ -1,0 +1,43 @@
+$ ./build/frotamax < tests/roteiros/05_revisao_e_km.txt
+40 veículos, 12 unidades e 16 ligações carregados.
+
+=== FROTA MAX - ESTRUTURA DE DADOS ===
+ 1 Listar por placa          6 Veículos acima de um km
+ 2 Buscar placa              7 Unidades e ligações
+ 3 Cadastrar veículo         8 Rota entre unidades
+ 4 Remover veículo           9 Atender solicitação
+ 5 Relatório ordenado        0 Sair
+
+Opção: 5
+Ordenar por (1 placa, 2 km, 3 revisão): 3
+Algoritmo (1 Insertion, 2 Merge, 3 Quick): 2
+PLACA    MODELO           CATEGORIA  UNIDADE                     KM REVISÃO*  SITUAÇÃO
+FMX4I82  Picape leve      picape     Uruaçu                  119544    -865  em uso
+FMX9E03  Picape 4x4       picape     Formosa                  19483    -845  disponível
+FMX7C82  Picape 4x4       picape     Rio Verde                43569    -730  disponível
+FMX8B91  Picape leve      picape     Caldas Novas            157123    -662  disponível
+FMX7H65  Caminhao 3/4     caminhao   Luziânia                  9760    -537  em uso
+FMX8B28  Van 15 lugares   van        Goiânia                  37765    -320  manutenção
+FMX6D37  Hatch 1.0        leve       Formosa                  18023     -73  disponível
+FMX9H50  Van 15 lugares   van        Luziânia                 19754     246  disponível
+FMX7I32  Van 15 lugares   van        Rio Verde                59212     788  disponível
+FMX1H86  Van 15 lugares   van        Aparecida de Goiânia     39102     898  disponível
+... e mais 30
+* km que faltam para a próxima revisão (negativo = vencida)
+Comparações: 169 | Movimentos: 432
+
+Opção: 6
+Km mínimo: 150000
+PLACA    MODELO           CATEGORIA  UNIDADE                     KM REVISÃO*  SITUAÇÃO
+FMX8H46  Furgao           van        Luziânia                150109    9891  disponível
+FMX8B91  Picape leve      picape     Caldas Novas            157123    -662  disponível
+FMX8B92  Picape leve      picape     Caldas Novas            162188    7812  em uso
+FMX3A78  Van 15 lugares   van        Aparecida de Goiânia    165163    4837  disponível
+FMX7G71  Caminhao 3/4     caminhao   Caldas Novas            170995    9005  em uso
+FMX2H29  Sedan 1.6        leve       Uruaçu                  172330    7670  disponível
+FMX9H65  Caminhao 3/4     caminhao   Anápolis                178741    1259  disponível
+* km que faltam para a próxima revisão (negativo = vencida)
+7 veículos; a busca binária usou 5 comparações
+
+Opção: 0
+Memória liberada. Até logo.

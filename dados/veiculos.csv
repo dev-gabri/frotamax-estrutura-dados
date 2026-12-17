@@ -1,0 +1,41 @@
+# placa;modelo;categoria;unidade;km;km_proxima_revisao;situacao (D, U ou M) - registros fictícios
+FMX9I63;Caminhao 3/4;caminhao;Itumbiara;146248;150000;U
+FMX7C82;Picape 4x4;picape;Rio Verde;43569;42839;D
+FMX7J56;Caminhao 3/4;caminhao;Aparecida de Goiânia;131971;140000;D
+FMX8B91;Picape leve;picape;Caldas Novas;157123;156461;D
+FMX8E53;Hatch 1.0;leve;Aparecida de Goiânia;112518;120000;U
+FMX4A04;Van 15 lugares;van;Jaraguá;83217;90000;U
+FMX8H51;Van 15 lugares;van;Goiânia;54562;60000;D
+FMX5B71;Hatch 1.0;leve;Itumbiara;16467;20000;D
+FMX7H65;Caminhao 3/4;caminhao;Luziânia;9760;9223;U
+FMX3E88;Picape leve;picape;Ceres;88470;90000;M
+FMX3A78;Van 15 lugares;van;Aparecida de Goiânia;165163;170000;D
+FMX6E44;Sedan 1.6;leve;Ceres;116667;120000;D
+FMX1F64;Furgao;van;Anápolis;21221;30000;D
+FMX1B36;Sedan 1.6;leve;Anápolis;14858;20000;D
+FMX7G71;Caminhao 3/4;caminhao;Caldas Novas;170995;180000;U
+FMX5G95;Hatch 1.0;leve;Brasília;36853;40000;U
+FMX1H86;Van 15 lugares;van;Aparecida de Goiânia;39102;40000;D
+FMX8G85;Picape leve;picape;Goiânia;142725;150000;D
+FMX9G60;Sedan 1.6;leve;Ceres;93194;100000;D
+FMX1H01;Caminhao 3/4;caminhao;Aparecida de Goiânia;111983;120000;D
+FMX4I82;Picape leve;picape;Uruaçu;119544;118679;U
+FMX8A73;Caminhao 3/4;caminhao;Brasília;27789;30000;D
+FMX3C06;Hatch 1.0;leve;Jaraguá;122043;130000;D
+FMX9H65;Caminhao 3/4;caminhao;Anápolis;178741;180000;D
+FMX9J71;Sedan 1.6;leve;Rio Verde;95196;100000;U
+FMX6B51;Sedan 1.6;leve;Formosa;31755;40000;D
+FMX7I32;Van 15 lugares;van;Rio Verde;59212;60000;D
+FMX8B28;Van 15 lugares;van;Goiânia;37765;37445;M
+FMX5F59;Sedan 1.6;leve;Luziânia;30796;40000;U
+FMX2H29;Sedan 1.6;leve;Uruaçu;172330;180000;D
+FMX9H50;Van 15 lugares;van;Luziânia;19754;20000;D
+FMX9E03;Picape 4x4;picape;Formosa;19483;18638;D
+FMX6D37;Hatch 1.0;leve;Formosa;18023;17950;D
+FMX8H46;Furgao;van;Luziânia;150109;160000;D
+FMX8B92;Picape leve;picape;Caldas Novas;162188;170000;U
+FMX2J58;Picape leve;picape;Rio Verde;85854;90000;D
+FMX8E36;Furgao;van;Uruaçu;34310;40000;U
+FMX7F26;Picape 4x4;picape;Luziânia;104986;110000;D
+FMX6J70;Furgao;van;Formosa;117489;120000;U
+FMX1G64;Picape 4x4;picape;Jaraguá;35064;40000;D

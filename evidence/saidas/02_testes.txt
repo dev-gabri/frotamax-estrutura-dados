@@ -1,0 +1,49 @@
+$ make -s test
+Ordenação
+  [ok] InsertionSort: vetor vazio e com um elemento
+  [ok] InsertionSort: já ordenado e em ordem inversa
+  [ok] InsertionSort: todas as chaves iguais e muitos repetidos
+  [ok] InsertionSort: 300 vetores aleatórios iguais ao qsort
+  [ok] MergeSort: vetor vazio e com um elemento
+  [ok] MergeSort: já ordenado e em ordem inversa
+  [ok] MergeSort: todas as chaves iguais e muitos repetidos
+  [ok] MergeSort: 300 vetores aleatórios iguais ao qsort
+  [ok] QuickSort: vetor vazio e com um elemento
+  [ok] QuickSort: já ordenado e em ordem inversa
+  [ok] QuickSort: todas as chaves iguais e muitos repetidos
+  [ok] QuickSort: 300 vetores aleatórios iguais ao qsort
+  [ok] InsertionSort: estável (empates mantêm a ordem)
+  [ok] MergeSort: estável (empates mantêm a ordem)
+Busca
+  [ok] sequencial encontra as 300 posições
+  [ok] binária encontra as 300 posições
+  [ok] 300 placas ausentes não são encontradas pelas duas
+  [ok] vetor vazio
+  [ok] limite inferior por km igual à varredura linear
+  [ok] binária em 300 itens usa no máximo 9 comparações
+Árvore binária de busca
+  [ok] busca e remoção em árvore vazia
+  [ok] inserção mantém a propriedade da ABB
+  [ok] placa repetida é recusada sem alterar o registro
+  [ok] remoção de folha
+  [ok] remoção de nó com um filho
+  [ok] remoção da raiz com dois filhos promove o sucessor
+  [ok] remoções sucessivas da raiz esvaziam a árvore
+  [ok] 20 mil operações aleatórias iguais ao modelo
+  [ok] percurso em ordem devolve as placas ordenadas
+  [ok] inserção ordenada degenera a árvore (altura = n)
+Grafo
+  [ok] Dijkstra prefere dois trechos curtos a um longo
+  [ok] largura conta o menor número de trechos
+  [ok] vértice isolado é inalcançável
+  [ok] laço, peso negativo, índice inexistente e nome repetido são recusados
+  [ok] 200 grafos aleatórios iguais ao Floyd-Warshall
+Aplicação
+  [ok] carga dos arquivos CSV: 40 veículos, 12 unidades, 16 ligações
+  [ok] escolha ignora revisão vencida e veículo em uso
+  [ok] veículo na própria unidade tem distância zero
+  [ok] categoria sem veículos
+  [ok] empate de distância é decidido pelo menor km
+  [ok] validação do formato da placa
+
+41 verificações, 0 falhas

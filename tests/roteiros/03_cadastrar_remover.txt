@@ -1,0 +1,23 @@
+3
+FMX5C10
+Sedan 1.6
+leve
+Anápolis
+12500
+20000
+2
+FMX5C10
+3
+FMX5C10
+Sedan 1.6
+leve
+Anápolis
+1
+2
+4
+FMX5C10
+2
+FMX5C10
+4
+FMX9I63
+0

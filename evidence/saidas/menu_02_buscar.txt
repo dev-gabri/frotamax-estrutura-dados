@@ -1,0 +1,31 @@
+$ ./build/frotamax < tests/roteiros/02_buscar.txt
+40 veículos, 12 unidades e 16 ligações carregados.
+
+=== FROTA MAX - ESTRUTURA DE DADOS ===
+ 1 Listar por placa          6 Veículos acima de um km
+ 2 Buscar placa              7 Unidades e ligações
+ 3 Cadastrar veículo         8 Rota entre unidades
+ 4 Remover veículo           9 Atender solicitação
+ 5 Relatório ordenado        0 Sair
+
+Opção: 2
+Placa: FMX6E44
+PLACA    MODELO           CATEGORIA  UNIDADE                     KM REVISÃO*  SITUAÇÃO
+FMX6E44  Sedan 1.6        leve       Ceres                   116667    3333  disponível
+* km que faltam para a próxima revisão (negativo = vencida)
+Comparações: sequencial 18 | binária 5 | ABB 5
+
+Opção: 2
+Placa: FMX9J71
+PLACA    MODELO           CATEGORIA  UNIDADE                     KM REVISÃO*  SITUAÇÃO
+FMX9J71  Sedan 1.6        leve       Rio Verde                95196    4804  em uso
+* km que faltam para a próxima revisão (negativo = vencida)
+Comparações: sequencial 40 | binária 5 | ABB 2
+
+Opção: 2
+Placa: FMX0A00
+Veículo não encontrado.
+Comparações: sequencial 40 | binária 6 | ABB 7
+
+Opção: 0
+Memória liberada. Até logo.
